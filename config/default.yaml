@@ -1,0 +1,39 @@
+# Default configuration for Language Detection and Decoding pipeline
+
+# Model settings
+model:
+  name: "base"           # Model size: tiny, base, small, medium, large-v1, large-v2, large-v3, turbo
+  device: null           # Device: null (auto-detect), "cpu", "cuda", "cuda:0"
+  download_root: null    # Download directory: null uses ~/.cache/whisper
+
+# Audio preprocessing
+audio:
+  sample_rate: 16000     # Target sample rate in Hz
+  chunk_length: 30       # Segment length in seconds (fixed for Whisper encoder)
+
+# Language detection
+detection:
+  enabled: true          # Whether to run language detection before decoding
+
+# Decoding options
+decoding:
+  task: "transcribe"       # "transcribe" (X→X) or "translate" (X→English)
+  language: null           # Language code (e.g., "en", "fr") or null for auto-detect
+  temperature: 0.0         # Sampling temperature: 0.0 = greedy, >0 = sampling
+  beam_size: null          # Beam search width (mutually exclusive with best_of)
+  best_of: null            # N-best sampling candidates (requires temperature > 0)
+  patience: null           # Beam search patience factor
+  length_penalty: null     # Length penalty alpha (0-1), null for simple length norm
+  prompt: null             # Previous context prompt (string or token list)
+  prefix: null             # Current context prefix (string or token list)
+  suppress_tokens: "-1"    # Token IDs to suppress: "-1" for default non-speech set
+  suppress_blank: true     # Suppress blank outputs at start
+  without_timestamps: false # Disable timestamp token generation
+  max_initial_timestamp: 1.0 # Max allowed initial timestamp in seconds
+  fp16: true               # Use half precision (faster on GPU, auto-disabled on CPU)
+
+# Output settings
+output:
+  show_language_probs: true   # Print full language probability distribution
+  top_k_languages: 5          # Number of top languages to display
+  show_decoding_metadata: true # Print avg_logprob, no_speech_prob, compression_ratio
